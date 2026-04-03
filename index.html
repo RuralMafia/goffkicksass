@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goff Kicks Ass — Goff Law Firm | Injury Law. St. Louis &amp; Southeast Missouri.</title>
+  <meta name="description" content="Goff Law Firm. Father and son injury attorneys. Joseph L. Goff Sr. — SLU Law, licensed 1989. Jacob R. Goff. St. Louis and Southeast Missouri. Car accidents, trucking, wrongful death, workers comp, premises liability, medical malpractice. No fee unless we win." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0e0e0e;
+      --surface:  #161616;
+      --card:     #121212;
+      --border:   #222222;
+      --border-hi:#2a2a2a;
+      --orange:   #FF6B2B;
+      --orange-bg:rgba(255,107,43,0.07);
+      --white:    #ffffff;
+      --dim:      #aaaaaa;
+      --muted:    #555555;
+      --head:     'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --body:     'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 2.5rem;
+      background: rgba(14,14,14,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+    .nav-phone {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-phone:hover { color: var(--white); }
+    .nav-cta {
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      text-decoration: none;
+      padding: 0.55rem 1.2rem;
+      border: 1px solid var(--orange);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-cta:hover { background: var(--orange); color: var(--bg); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 4rem;
+    }
+    .hero-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: clamp(3.8rem, 9vw, 8.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 2.5rem;
+    }
+    h1 .accent { color: var(--orange); }
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--dim);
+      max-width: 55ch;
+      line-height: 1.65;
+      margin-bottom: 2.8rem;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--bg);
+      font-family: var(--body);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.2rem;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .hero-tel {
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .hero-tel:hover { color: var(--orange); }
+
+    /* ─── FACTS STRIP ─── */
+    .facts-strip {
+      border-top: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      padding: 1.6rem 0 3rem;
+      gap: 0;
+    }
+    .fact {
+      flex: 1;
+      padding-right: 2rem;
+      border-right: 1px solid var(--border);
+    }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { border-right: none; padding-right: 0; }
+    .fact-val {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: 0.02em;
+      color: var(--orange);
+      line-height: 1;
+      display: block;
+    }
+    .fact-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      display: block;
+    }
+
+    /* ─── SHARED SECTION STYLES ─── */
+    section { padding: 6.5rem 2.5rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    h2 {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: 0em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    h2 .accent { color: var(--orange); }
+
+    /* ─── ATTORNEYS ─── */
+    #attorneys {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .attorneys-intro {
+      max-width: 65ch;
+      font-size: 1rem;
+      color: var(--dim);
+      line-height: 1.7;
+      margin-bottom: 4rem;
+    }
+    .attorneys-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+    }
+    .attorney-card {
+      padding: 3rem;
+      position: relative;
+    }
+    .attorney-card:first-child {
+      border-right: 1px solid var(--border);
+    }
+    .attorney-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--border);
+    }
+    .attorney-card:first-child::before {
+      background: var(--orange);
+    }
+    .attorney-num {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .attorney-card h3 {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+    .attorney-cred {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.8rem;
+      display: block;
+      line-height: 1.6;
+    }
+    .attorney-card p {
+      font-size: 0.92rem;
+      color: var(--dim);
+      line-height: 1.75;
+      max-width: 48ch;
+    }
+    .attorney-card p + p { margin-top: 1rem; }
+
+    /* ─── PRACTICE AREAS ─── */
+    #practice {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .practice-intro {
+      max-width: 60ch;
+      font-size: 1rem;
+      color: var(--dim);
+      line-height: 1.7;
+      margin-bottom: 3.5rem;
+    }
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+    }
+    .area-card {
+      background: var(--card);
+      padding: 2.4rem 2.2rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      transition: background 0.18s;
+    }
+    .area-card:nth-child(3n) { border-right: none; }
+    .area-card:nth-last-child(-n+3) { border-bottom: none; }
+    .area-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+    .area-card:hover { background: #161616; }
+    .area-card:hover::after { transform: scaleX(1); }
+    .area-n {
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .area-card h3 {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      line-height: 1.1;
+    }
+    .area-card p {
+      font-size: 0.86rem;
+      color: var(--dim);
+      line-height: 1.7;
+    }
+    .area-cta {
+      display: inline-block;
+      margin-top: 1.4rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--orange);
+      text-decoration: none;
+      transition: letter-spacing 0.15s;
+    }
+    .area-cta:hover { letter-spacing: 0.22em; }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .offices { display: flex; flex-direction: column; gap: 0; }
+    .office {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .office:first-child { padding-top: 0; }
+    .office-city {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .office-city .dot {
+      width: 6px; height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .office-phone {
+      display: block;
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      text-decoration: none;
+      margin-bottom: 0.4rem;
+      transition: color 0.15s;
+    }
+    .office-phone:hover { color: var(--orange); }
+    .office-addr {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-style: normal;
+    }
+    .office-addr a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .office-addr a:hover { color: var(--dim); }
+    .contact-note {
+      margin-top: 2rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+      border-left: 2px solid var(--border);
+      padding-left: 1rem;
+    }
+
+    /* ─── FORM ─── */
+    #form-success {
+      display: none;
+      border: 1px solid rgba(255,107,43,0.3);
+      background: var(--orange-bg);
+      color: var(--orange);
+      padding: 1.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    form { display: flex; flex-direction: column; gap: 1.1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    label {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    input, textarea {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid rgba(255,107,43,0.35);
+      color: var(--white);
+      font-family: var(--body);
+      font-size: 0.92rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    input::placeholder, textarea::placeholder { color: #666666; }
+    input:focus, textarea:focus { border-color: var(--orange); background: #1e1e1e; }
+    textarea { min-height: 120px; resize: vertical; }
+    .btn-submit {
+      background: var(--orange);
+      color: var(--bg);
+      font-family: var(--body);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 1.05rem;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      width: 100%;
+    }
+    .btn-submit:hover { opacity: 0.88; }
+    .form-fine {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #090909;
+      border-top: 1px solid var(--border);
+      padding: 3rem 2.5rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--orange); }
+    .footer-locs {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .footer-loc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .footer-loc strong {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 0.2rem;
+    }
+    .footer-loc a { color: var(--muted); text-decoration: none; }
+    .footer-loc a:hover { color: var(--dim); }
+    .disclaimer {
+      font-size: 0.7rem;
+      color: #404040;
+      line-height: 1.8;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      color: #333;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .attorneys-grid { grid-template-columns: 1fr; }
+      .attorney-card:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .areas-grid { grid-template-columns: repeat(2, 1fr); }
+      .area-card:nth-child(3n) { border-right: 1px solid var(--border); }
+      .area-card:nth-child(2n) { border-right: none; }
+      .area-card:nth-last-child(-n+3) { border-bottom: 1px solid var(--border); }
+      .area-card:nth-last-child(-n+2) { border-bottom: none; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-phone { display: none; }
+      section { padding: 4.5rem 1.25rem; }
+      #hero { padding: 7rem 1.25rem 0; }
+      .areas-grid { grid-template-columns: 1fr; }
+      .area-card { border-right: none !important; border-bottom: 1px solid var(--border) !important; }
+      .area-card:last-child { border-bottom: none !important; }
+      .form-row { grid-template-columns: 1fr; }
+      .facts-strip { flex-wrap: wrap; }
+      .fact { flex: 0 0 50%; border-right: none; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+      .fact:nth-child(2n-1) { border-right: 1px solid var(--border); }
+      .fact:nth-last-child(-n+2) { border-bottom: none; }
+      .attorney-card { padding: 2rem 1.5rem; }
+      .footer-locs { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">GOFF<span>KICKS</span>ASS</a>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:3149655555">314-965-5555</a>
+      <a class="nav-cta" href="#contact">Free Consultation</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">Goff Law Firm &mdash; St. Louis &amp; Southeast Missouri</p>
+      <h1>Goff doesn&rsquo;t<br/>just win.<br/><span class="accent">We kick ass</span><br/>for our clients.</h1>
+      <p class="hero-sub">
+        Injury law only. Two offices. Thirty-five years. If you&rsquo;ve been hurt,
+        you don&rsquo;t need a firm that does a little of everything.
+        You need one that does this well.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#contact">Tell Us What Happened</a>
+        <a class="hero-tel" href="tel:3149655555">314-965-5555</a>
+      </div>
+    </div>
+    <div class="facts-strip">
+      <div class="fact">
+        <span class="fact-val">35</span>
+        <span class="fact-label">Years in practice</span>
+      </div>
+      <div class="fact">
+        <span class="fact-val">6</span>
+        <span class="fact-label">Injury practice areas</span>
+      </div>
+      <div class="fact">
+        <span class="fact-val">2</span>
+        <span class="fact-label">Offices: STL &amp; SE Missouri</span>
+      </div>
+      <div class="fact">
+        <span class="fact-val">$0</span>
+        <span class="fact-label">Fee unless we win. Ever.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATTORNEYS -->
+  <section id="attorneys">
+    <div class="container">
+      <span class="label">The Attorneys</span>
+      <h2>Father.<br/><span class="accent">Son.</span><br/>Goff Law Firm.</h2>
+      <p class="attorneys-intro">
+        Two lawyers. One firm. Thirty-five years of injury law in the same region.
+        That is not an accident.
+      </p>
+      <div class="attorneys-grid">
+
+        <div class="attorney-card">
+          <span class="attorney-num">Founding Partner</span>
+          <h3>Joseph L.<br/>Goff Sr.</h3>
+          <span class="attorney-cred">
+            St. Louis University School of Law&nbsp;&nbsp;·&nbsp;&nbsp;Licensed 1989<br/>
+            35+ Years &mdash; St. Louis &amp; Southeast Missouri
+          </span>
+          <p>
+            Joseph Goff Sr. has been practicing injury law in this region since 1989.
+            He graduated from St. Louis University School of Law and came home.
+            He is not flashy. He is not in a hurry to explain himself.
+          </p>
+          <p>
+            Licensed to practice law in Missouri since 1989; admitted to the United States District Court for the Eastern and Western Districts of Missouri.
+          </p>
+        </div>
+
+        <div class="attorney-card">
+          <span class="attorney-num">Partner</span>
+          <h3>Jacob R.<br/>Goff</h3>
+          <span class="attorney-cred">
+            Personal Injury Attorney&nbsp;&nbsp;·&nbsp;&nbsp;Goff Law Firm<br/>
+            St. Louis &amp; Southeast Missouri
+          </span>
+          <p>
+            Jacob Goff grew up watching his father fight for injured people.
+            He went to law school. He came back to practice it.
+            He has his father&rsquo;s foundation and a different kind of edge.
+          </p>
+          <p>
+            Licensed to practice law in Missouri; practice focused exclusively on personal injury litigation in St. Louis and Southeast Missouri.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE AREAS -->
+  <section id="practice">
+    <div class="container">
+      <span class="label">What We Handle</span>
+      <h2>Six Areas.<br/><span class="accent">All Injury.</span></h2>
+      <p class="practice-intro">
+        Every case we take is an injury case.
+        We don&rsquo;t do divorces. We don&rsquo;t write wills.
+        That focus means we know these claims &mdash; the law, the tactics,
+        the pressure points &mdash; in a way a generalist never will.
+      </p>
+      <div class="areas-grid">
+
+        <div class="area-card">
+          <span class="area-n">01</span>
+          <h3>Wrongful Death</h3>
+          <p>When someone&rsquo;s negligence takes a life, the legal system moves quickly and insurers move faster. We handle the fight so families can focus on what matters. The responsible parties will be held to account.</p>
+          <a class="area-cta" href="#contact">Talk to us &rarr;</a>
+        </div>
+
+        <div class="area-card">
+          <span class="area-n">02</span>
+          <h3>Trucking &amp; Commercial Vehicles</h3>
+          <p>Multiple liable parties. Federal regulations. Black box data. Corporate insurers with full-time defense teams. These cases require aggressive investigation from day one and an attorney who knows exactly what they&rsquo;re dealing with.</p>
+          <a class="area-cta" href="#contact">Talk to us &rarr;</a>
+        </div>
+
+        <div class="area-card">
+          <span class="area-n">03</span>
+          <h3>Car Accidents</h3>
+          <p>The other driver&rsquo;s insurer has one job: pay as little as possible. We know how that works. Rear-ends, T-bones, rollovers, DUI crashes &mdash; if someone&rsquo;s negligence put you in a hospital, we know what to do next.</p>
+          <a class="area-cta" href="#contact">Talk to us &rarr;</a>
+        </div>
+
+        <div class="area-card">
+          <span class="area-n">04</span>
+          <h3>Medical Malpractice</h3>
+          <p>Hospitals and their insurers come to these cases prepared. So do we. Thirty-five years of injury focus means we&rsquo;ve built these before &mdash; and we know what it takes to make them hold up.</p>
+          <a class="area-cta" href="#contact">Talk to us &rarr;</a>
+        </div>
+
+        <div class="area-card">
+          <span class="area-n">05</span>
+          <h3>Workers&rsquo; Compensation</h3>
+          <p>Missouri&rsquo;s workers&rsquo; comp system is designed with employers and insurers in mind. Injured workers frequently walk away with less than they&rsquo;re owed. We know the system and we know where to apply pressure.</p>
+          <a class="area-cta" href="#contact">Talk to us &rarr;</a>
+        </div>
+
+        <div class="area-card">
+          <span class="area-n">06</span>
+          <h3>Premises Liability</h3>
+          <p>Property owners have a duty of care. Unsafe conditions, inadequate lighting, negligent security &mdash; when someone ignores that duty and a person gets hurt, there is a legal reckoning. We handle it.</p>
+          <a class="area-cta" href="#contact">Talk to us &rarr;</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <span class="label">Free Consultation</span>
+      <h2>Tell Us<br/>What Happened.</h2>
+
+      <div class="contact-grid">
+        <div>
+          <div class="offices">
+            <div class="office">
+              <div class="office-city">
+                <span class="dot"></span>St. Louis
+              </div>
+              <a class="office-phone" href="tel:3149655555">314-965-5555</a>
+              <address class="office-addr">
+                <a href="https://maps.google.com/?q=479+N+Kirkwood+Rd+St+Louis+MO+63122" target="_blank" rel="noopener">
+                  479 N. Kirkwood Rd<br/>St. Louis, MO 63122
+                </a>
+              </address>
+            </div>
+            <div class="office" style="border-bottom:none;">
+              <div class="office-city">
+                <span class="dot" style="background:var(--border)"></span>Farmington
+              </div>
+              <a class="office-phone" href="tel:5737608810">573-760-8810</a>
+              <address class="office-addr">
+                <a href="https://maps.google.com/?q=1+N+Jefferson+Street+Farmington+MO+63640" target="_blank" rel="noopener">
+                  1 N. Jefferson Street<br/>Farmington, MO 63640
+                </a>
+              </address>
+            </div>
+          </div>
+          <p class="contact-note">
+            Free consultation. Confidential.
+            No fee unless we win &mdash; ever.
+            Every case is evaluated on its own facts.
+          </p>
+        </div>
+
+        <div>
+          <div id="form-success">
+            Received. If it&rsquo;s urgent &mdash; St. Louis: 314-965-5555 &nbsp;|&nbsp; Farmington: 573-760-8810.
+          </div>
+          <form id="contact-form" action="https://formspree.io/f/mpqoqznw" method="POST">
+            <div class="form-row">
+              <div>
+                <label for="f-name">Full Name</label>
+                <input type="text" id="f-name" name="name" placeholder="Jane Smith" required />
+              </div>
+              <div>
+                <label for="f-phone">Phone</label>
+                <input type="tel" id="f-phone" name="phone" placeholder="314-555-0100" required />
+              </div>
+            </div>
+            <div>
+              <label for="f-email">Email</label>
+              <input type="email" id="f-email" name="email" placeholder="jane@email.com" required />
+            </div>
+            <div>
+              <label for="f-msg">What Happened?</label>
+              <textarea id="f-msg" name="message" placeholder="Type of accident, when it happened, injuries sustained — whatever you want us to know." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send Case Details &rarr;</button>
+            <p class="form-fine">Confidential. No fee unless we win. Every case evaluated on its own merits.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a class="footer-logo" href="#">GOFF<span>KICKS</span>ASS</a>
+        <div class="footer-locs">
+          <div class="footer-loc">
+            <strong>St. Louis</strong>
+            479 N. Kirkwood Rd, St. Louis, MO 63122<br/>
+            <a href="tel:3149655555">314-965-5555</a>
+          </div>
+          <div class="footer-loc">
+            <strong>Farmington</strong>
+            1 N. Jefferson Street, Farmington, MO 63640<br/>
+            <a href="tel:5737608810">573-760-8810</a>
+          </div>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong style="color:#505050;">Legal Disclaimer:</strong> The information on this website is for general informational purposes only and does not constitute legal advice. No attorney-client relationship is formed by visiting this site or submitting a contact form. Past results do not guarantee future outcomes; every case is different and depends on the specific facts and circumstances. Goff Law Firm is licensed to practice law in the State of Missouri. This website constitutes attorney advertising. &ldquo;No fee unless we win&rdquo; refers to attorney fees only; clients may be responsible for certain costs depending on outcome and the terms of the fee agreement. Jacob R. Goff and Joseph L. Goff Sr. are the attorneys responsible for the content of this site.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Goff Law Firm All rights reserved.</span>
+        <span>St. Louis &amp; Southeast Missouri</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = form.querySelector('.btn-submit');
+      const orig = btn.textContent;
+      btn.textContent = 'Sending\u2026';
+      btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          success.style.display = 'block';
+        } else {
+          btn.textContent = orig;
+          btn.disabled = false;
+          alert('Something went wrong. Call us directly \u2014 St. Louis: 314-965-5555 or Farmington: 573-760-8810.');
+        }
+      } catch {
+        btn.textContent = orig;
+        btn.disabled = false;
+        alert('Network error. Call us directly \u2014 St. Louis: 314-965-5555 or Farmington: 573-760-8810.');
+      }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+
+</body>
+</html>
